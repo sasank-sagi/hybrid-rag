@@ -2,6 +2,20 @@
 
 A production-quality Retrieval-Augmented Generation (RAG) system that combines **dense semantic search** and **BM25 keyword search** via Reciprocal Rank Fusion (RRF), powered by Voyage AI, Qdrant, and Claude.
 
+## Screenshots
+
+**Upload & Ingest documents via the sidebar:**
+
+![Upload and Ingest](assets/ui-ingest.png)
+
+**Query an image — Claude Vision describes it at ingest, hybrid search retrieves it:**
+
+![Image Query](assets/ui-query-image.png)
+
+**Query across PDFs — grounded answer with cited sources:**
+
+![PDF Query](assets/ui-query-pdf.png)
+
 ## Architecture
 
 ```
