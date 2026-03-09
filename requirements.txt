@@ -3,9 +3,8 @@ anthropic==0.49.0          # Claude API — generation + vision
 voyageai==0.2.3            # Voyage AI embeddings (voyage-3, 1024-dim)
 
 # ── Vector Database ───────────────────────────────────────────────────────────
-qdrant-client==1.9.1       # MUST match Qdrant server version (v1.9.2)
-                           # This version exposes SparseVector, Prefetch,
-                           # FusionQuery which are needed for hybrid search
+qdrant-client>=1.10.0      # Requires 1.10+ for query_points with native RRF fusion
+                           # (Prefetch + FusionQuery API)
 
 # ── Document Loaders ─────────────────────────────────────────────────────────
 pymupdf==1.25.3            # PDF text extraction (import as fitz)

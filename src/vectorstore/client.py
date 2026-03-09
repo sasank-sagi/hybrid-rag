@@ -10,7 +10,11 @@ from src.config import settings
 
 
 def get_client() -> QdrantClient:
-    return QdrantClient(host=settings.qdrant_host, port=settings.qdrant_port)
+    return QdrantClient(
+        host=settings.qdrant_host,
+        port=settings.qdrant_port,
+        check_compatibility=False,
+    )
 
 
 def create_collection(client: QdrantClient, name: str | None = None) -> None:

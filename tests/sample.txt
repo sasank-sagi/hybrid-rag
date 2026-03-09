@@ -1,0 +1,25 @@
+Hybrid Search RAG System — Technical Overview
+
+Hybrid search combines two complementary retrieval methods: dense semantic search and sparse keyword search (BM25).
+
+Dense Search:
+Dense search uses neural embeddings to represent text as high-dimensional vectors. Semantically similar documents cluster together in this vector space, even if they use different words. Voyage AI's voyage-3 model produces 1024-dimensional embeddings with strong multilingual performance.
+
+BM25 Sparse Search:
+BM25 (Best Match 25) is a probabilistic keyword ranking function. It scores documents based on term frequency (TF) and inverse document frequency (IDF). BM25 excels at finding exact keyword matches — product codes, names, and numbers that semantic search often misses.
+
+Reciprocal Rank Fusion (RRF):
+RRF combines ranked lists from multiple retrieval systems. Each document receives a score of 1/(60 + rank) from each list. The final score is the sum across all lists. This simple formula consistently outperforms more complex fusion methods.
+
+Qdrant Vector Database:
+Qdrant is a high-performance vector database written in Rust. It natively supports both dense vectors (HNSW index) and sparse vectors (inverted index) in a single collection. The hybrid search query uses Prefetch to retrieve candidates from each index, then applies FusionQuery(RRF) to merge results.
+
+Claude AI Integration:
+Retrieved chunks are formatted as context and passed to Claude along with the user's question. Claude generates a grounded answer, citing only information present in the retrieved documents. This prevents hallucination by anchoring responses to verified source material.
+
+Setup Requirements:
+- Python 3.10 or higher
+- Docker for running Qdrant locally
+- Anthropic API key for Claude
+- Voyage AI API key for embeddings
+- At least 4GB RAM recommended

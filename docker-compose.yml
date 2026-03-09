@@ -6,7 +6,7 @@ version: "3.9"
 
 services:
   qdrant:
-    image: qdrant/qdrant:v1.9.2      # pin version for reproducibility
+    image: qdrant/qdrant:v1.13.6     # pin version for reproducibility
     container_name: qdrant
     ports:
       - "6333:6333"   # REST API — we use this from Python
