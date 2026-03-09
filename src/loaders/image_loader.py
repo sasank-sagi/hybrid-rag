@@ -1,7 +1,9 @@
 import base64
+import io
 from pathlib import Path
 
 import anthropic
+from PIL import Image
 
 from src.config import settings
 
@@ -21,13 +23,38 @@ _MEDIA_TYPES = {
     ".webp": "image/webp",
 }
 
+_MAX_BYTES = 4 * 1024 * 1024  # 4 MB — stay under Claude's 5 MB limit
 
-def load(file_path: str) -> list[dict]:
-    path = Path(file_path)
+
+def _prepare_image(path: Path) -> tuple[bytes, str]:
+    """Return (image_bytes, media_type), resizing/compressing if over the limit."""
+    raw = path.read_bytes()
     suffix = path.suffix.lower()
     media_type = _MEDIA_TYPES.get(suffix, "image/png")
 
-    image_data = base64.standard_b64encode(path.read_bytes()).decode("utf-8")
+    if len(raw) <= _MAX_BYTES:
+        return raw, media_type
+
+    # Resize down until under limit
+    img = Image.open(path).convert("RGB")
+    quality = 85
+    scale = 0.9
+    while True:
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=quality)
+        data = buf.getvalue()
+        if len(data) <= _MAX_BYTES:
+            return data, "image/jpeg"
+        # Shrink dimensions and try again
+        w, h = img.size
+        img = img.resize((int(w * scale), int(h * scale)), Image.LANCZOS)
+        quality = max(quality - 5, 40)
+
+
+def load(file_path: str) -> list[dict]:
+    path = Path(file_path)
+    image_bytes, media_type = _prepare_image(path)
+    image_data = base64.standard_b64encode(image_bytes).decode("utf-8")
 
     response = _client.messages.create(
         model=settings.claude_model,
