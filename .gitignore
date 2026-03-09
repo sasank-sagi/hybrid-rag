@@ -1,0 +1,31 @@
+# Environment
+.env
+
+# Sparse BM25 vocab (generated at ingest time, not portable)
+sparse_vocab.json
+
+# Data and storage
+data/
+qdrant_storage/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,28 @@
+# ── LLM & Embeddings ─────────────────────────────────────────────────────────
+anthropic==0.49.0          # Claude API — generation + vision
+voyageai==0.2.3            # Voyage AI embeddings (voyage-3, 1024-dim)
+
+# ── Vector Database ───────────────────────────────────────────────────────────
+qdrant-client==1.9.1       # MUST match Qdrant server version (v1.9.2)
+                           # This version exposes SparseVector, Prefetch,
+                           # FusionQuery which are needed for hybrid search
+
+# ── Document Loaders ─────────────────────────────────────────────────────────
+pymupdf==1.25.3            # PDF text extraction (import as fitz)
+python-docx==1.1.0         # .docx file parsing
+Pillow==11.1.0             # image preprocessing / validation
+
+# ── Sparse Vectors (BM25) ────────────────────────────────────────────────────
+rank-bm25==0.2.2           # BM25Okapi implementation — computes TF-IDF weights
+
+# ── Text Processing ───────────────────────────────────────────────────────────
+tiktoken==0.7.0            # token counting for accurate chunk size control
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+streamlit==1.45.0          # web UI — no Flask/FastAPI needed
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1       # loads .env file into environment variables
+tqdm==4.66.4               # progress bars during ingestion
+pydantic-settings==2.2.1   # typed config from environment variables
+loguru==0.7.2              # structured logging
