@@ -12,9 +12,31 @@ A production-quality Retrieval-Augmented Generation (RAG) system that combines *
 
 ![Image Query](assets/ui-query-image.png)
 
-**Query across PDFs — grounded answer with cited sources:**
+**Upload Failure- Due to Rate limiter**
+
+If ingestion fails with a `RateLimitError` like this:
 
 ![PDF Query](assets/ui-query-pdf.png)
+
+```
+voyageai.error.RateLimitError: You have not yet added your payment method...
+reduced rate limits of 3 RPM and 10K TPM
+```
+
+**This is a Voyage AI free-tier restriction**, not a bug in the code.
+
+| Tier | Requests/min | Tokens/min | Batch size to use |
+|------|-------------|-----------|-------------------|
+| Free (no card) | 3 RPM | 10K TPM | 8 chunks |
+| Paid (card added) | 300 RPM | 1M TPM | 128 chunks ✅ |
+
+**Fix:**
+1. Add a payment method at [dashboard.voyageai.com](https://dashboard.voyageai.com) (200M free tokens still apply — you won't be charged unless you exceed them)
+2. Wait a few minutes for limits to update
+3. Re-ingest your files
+
+> The code in `src/embeddings/dense.py` is already configured for the paid tier (`_BATCH_SIZE = 128`). If you're on the free tier, temporarily set `_BATCH_SIZE = 8` and add `time.sleep(21)` between batches.
+
 
 ## Architecture
 
